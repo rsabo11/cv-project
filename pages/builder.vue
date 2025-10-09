@@ -24,6 +24,57 @@ function delEdu(i: number) { cv.value.education.splice(i, 1) }
 function addSkill() { cv.value.skills.push('') }
 function delSkill(i: number) { cv.value.skills.splice(i, 1) }
 
+
+
+
+
+
+
+
+// PDF generieren & herunterladen (direkt an FastAPI)
+const isGenerating = ref(false)
+
+async function downloadPDF() {
+  if (isGenerating.value) return
+  isGenerating.value = true
+  try {
+    const res = await fetch('http://127.0.0.1:8000/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cv.value),
+    })
+    if (!res.ok) {
+      throw new Error('PDF-Erstellung fehlgeschlagen')
+    }
+    const blob = await res.blob()
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'cv.pdf'
+    a.click()
+    URL.revokeObjectURL(url)
+  } catch (e) {
+    console.error(e)
+    alert('PDF-Erstellung fehlgeschlagen.')
+  } finally {
+    isGenerating.value = false
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Thumbnail pro Design
 const designThumb = computed(() => {
   const id = cv.value.design || 'classic'
@@ -165,6 +216,15 @@ const designThumb = computed(() => {
       <div class="flex gap-2">
         <button class="rounded-xl px-4 py-2 bg-gray-900 text-white hover:bg-gray-800">Speichern</button>
         <button class="rounded-xl px-4 py-2 ring-1 ring-black/10 hover:bg-gray-50" @click="reset">Zurücksetzen</button>
+        <button class="rounded-xl px-4 py-2 bg-gray-800 text-white hover:bg-gray-700 disabled:opacity-50"
+          :disabled="isGenerating" @click="downloadPDF">
+          {{ isGenerating ? 'Erstelle PDF…' : 'PDF erstellen' }}
+        </button>
+
+
+
+
+
       </div>
     </div>
 
@@ -193,6 +253,6 @@ const designThumb = computed(() => {
       </div>
     </div>
 
-    
+
   </section>
 </template>

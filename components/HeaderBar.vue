@@ -4,9 +4,9 @@
       <NuxtLink to="/" class="font-semibold tracking-tight">CV-Maker</NuxtLink>
 
       <nav class="hidden sm:flex items-center gap-4 text-sm">
-        <NuxtLink to="/" class="text-gray-600 hover:text-gray-900">Start</NuxtLink>
-        <NuxtLink to="/builder" class="text-gray-600 hover:text-gray-900">Erstellen</NuxtLink>
-        <NuxtLink to="/about" class="text-gray-600 hover:text-gray-900">Über</NuxtLink>
+        <NuxtLink to="/" class="text-gray-600 hover:text-gray-900">Vorlagen</NuxtLink>
+        <!-- <NuxtLink to="/builder" class="text-gray-600 hover:text-gray-900">Erstellen</NuxtLink> -->
+        <NuxtLink to="/about" class="text-gray-600 hover:text-gray-900">Blog</NuxtLink>
       </nav>
     </div>
   </header>

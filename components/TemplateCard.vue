@@ -20,7 +20,8 @@ const emit = defineEmits<{
            hover:shadow-md hover:-translate-y-0.5">
     
     <!-- Bildbereich -->
-    <div class="aspect-[3/4] bg-gray-100 overflow-hidden p-3">
+    <!-- <div class="aspect-[3/4] bg-gray-100 overflow-hidden p-3"> -->
+    <div class="aspect-[210/297] bg-gray-100 overflow-hidden p-3">
       <img
         :src="item.thumb"
         :alt="item.title"

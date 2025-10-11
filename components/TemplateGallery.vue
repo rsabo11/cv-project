@@ -16,8 +16,10 @@ function close(){ preview.value = null }
 
 <template>
   <!-- kompakteres Grid -->
+
+  
   <section
-    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-1 items-stretch"
   >
     <TemplateCard
       v-for="it in items" :key="it.id" :item="it"
@@ -27,11 +29,12 @@ function close(){ preview.value = null }
     />
   </section>
 
+
   <!-- Modal unverändert (optional anpassen) -->
   <div v-if="preview" class="fixed inset-0 z-50 flex items-center justify-center">
     <div class="absolute inset-0 bg-black/30" @click="close" />
     <div class="relative z-10 w-[min(90vw,720px)] rounded-2xl bg-white shadow-xl ring-1 ring-black/5">
-      <div class="aspect-[4/3] bg-gray-100 rounded-t-2xl overflow-hidden">
+      <div class="aspect-[210/297] bg-gray-100 rounded-t-2xl overflow-hidden">
         <img :src="preview!.thumb" :alt="preview!.title" class="h-full w-full object-cover" />
       </div>
       <div class="p-5">

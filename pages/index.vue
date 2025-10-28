@@ -24,12 +24,12 @@ const templates = [
     description: 'Reduziertes, einspaltiges Layout mit viel Weißraum.'
   },
   {
-  id: 'modern2',
-  title: 'Modern Plus',
-  thumb: '/templates/modern.png', // erstmal das gleiche Bild
-  tags: ['zweispaltig', 'Akzentfarbe'],
-  description: 'Variante des modernen Layouts.'
-}
+    id: 'modern_plus',
+    title: 'Modern Plus',
+    thumb: '/templates/modern.png',
+    tags: ['zweispaltig', 'Akzentfarbe'],
+    description: 'Variante des modernen Layouts.'
+  }
 ]
 
 const router = useRouter()
@@ -94,24 +94,15 @@ function clearFilters() {
 
         <div class="flex flex-wrap gap-2">
           <!-- "Alle" -->
-          <button
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-sm ring-1 transition
-                   hover:bg-gray-50"
-            :class="!hasActive ? 'ring-gray-900 bg-gray-900 text-white hover:bg-gray-800'
-                               : 'ring-black/10 text-gray-800'"
-            @click="clearFilters">
+          <button type="button" class="px-3 py-1.5 rounded-lg text-sm ring-1 transition
+                   hover:bg-gray-50" :class="!hasActive ? 'ring-gray-900 bg-gray-900 text-white hover:bg-gray-800'
+                    : 'ring-black/10 text-gray-800'" @click="clearFilters">
             Alle
           </button>
 
           <!-- Tag-Pills -->
-          <button
-            v-for="tag in allTags"
-            :key="tag"
-            type="button"
-            @click="toggleTag(tag)"
-            class="px-3 py-1.5 rounded-lg text-sm ring-1 transition"
-            :class="activeTags.includes(tag)
+          <button v-for="tag in allTags" :key="tag" type="button" @click="toggleTag(tag)"
+            class="px-3 py-1.5 rounded-lg text-sm ring-1 transition" :class="activeTags.includes(tag)
               ? 'ring-gray-900 bg-gray-900 text-white hover:bg-gray-800'
               : 'ring-black/10 text-gray-800 hover:bg-gray-50'">
             {{ tag }}

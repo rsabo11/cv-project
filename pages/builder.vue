@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CvPreview from '~/components/CvPreview.vue'
+import CvPreview from '~/components/preview/CvPreview.vue'
 const route = useRoute()
 const { cv, reset } = useCv()
 
@@ -23,13 +23,6 @@ function delEdu(i: number) { cv.value.education.splice(i, 1) }
 
 function addSkill() { cv.value.skills.push('') }
 function delSkill(i: number) { cv.value.skills.splice(i, 1) }
-
-
-
-
-
-
-
 
 // PDF generieren & herunterladen (direkt an FastAPI)
 const isGenerating = ref(false)
@@ -61,34 +54,23 @@ async function downloadPDF() {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Thumbnail pro Design
 const designThumb = computed(() => {
   const id = cv.value.design || 'classic'
   const map: Record<string, string> = {
     classic: '/templates/classic.png',
     modern: '/templates/modern.png',
-    minimal: '/templates/minimal.png'
+    minimal: '/templates/minimal.png',
+    modern_plus: '/templates/modern.png', // vorerst
   }
   return map[id] ?? map.classic
 })
 </script>
 
+
 <template>
   <section class="grid md:grid-cols-2 gap-6">
+
     <!-- LEFT: Edit Blocks -->
     <div class="space-y-4">
       <!-- Persönliches -->
@@ -221,34 +203,32 @@ const designThumb = computed(() => {
           {{ isGenerating ? 'Erstelle PDF…' : 'PDF erstellen' }}
         </button>
 
-
-
-
-
       </div>
     </div>
 
+
     <!-- RIGHT: Preview -->
-    <div>
+    <!-- <div>
       <div class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 p-4">
         <h2 class="text-lg font-semibold tracking-tight">Live-Preview</h2>
         <p class="text-sm text-gray-600">Design: <span class="font-medium">{{ cv.design }}</span></p>
-
-
-        <!-- Hier kommt das Preview hin. Vorher war hier das Mockup, jetzt hier das echte. -->
-        <!-- <div class="mt-4 aspect-[3/4] bg-gray-100 overflow-hidden p-3 max-h-[70vh] mx-auto"> -->
-        <!-- Erstmal nur das Template-Bild + ein paar Text-Overlays als Mockup -->
-        <!-- <img :src="designThumb" alt="" class="h-full w-auto object-contain rounded-lg" />
-        </div> -->
-        <div class="mt-4 max-h-[75vh] mx-auto">
+        <div class="mt-4 mx-auto max-h-[75vh]">
           <CvPreview :cv="cv" />
         </div>
+      </div>
+    </div> -->
+    <div>
+      <!-- sticky + eigener Scroll innerhalb der Box -->
+      <div class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 p-4
+           md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:overflow-y-auto">
+        <h2 class="text-lg font-semibold tracking-tight">Live-Preview</h2>
+        <p class="text-sm text-gray-600">
+          Design: <span class="font-medium">{{ cv.design }}</span>
+        </p>
 
-
-        <!-- Mini-Overlay mit Daten (später echtes Layout rendern) -->
-        <div class="mt-4 text-sm text-gray-700">
-          <div class="font-medium">{{ cv.personal.name || 'Vorname Nachname' }}</div>
-          <div class="text-gray-500">{{ cv.personal.title || 'Position/Titel' }}</div>
+        <!-- Wrapper: macht die Seite in der Box scrollbar und zentriert die A4-Fläche -->
+        <div class="mt-4 mx-auto w-full max-w-[min(90vw,780px)]">
+          <CvPreview :cv="cv" />
         </div>
       </div>
     </div>
